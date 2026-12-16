@@ -9,11 +9,13 @@ public class Recrev {
     static int sum = 0;
 
     static void Rev(int n) {
+        sum = reverse(n, 0);
+    }
+
+    private static int reverse(int n, int result) {
         if (n == 0) {
-            return;
+            return result;
         }
-        int rem = n % 10;
-        sum = sum * 10 + rem;
-        Rev(n / 10);
+        return reverse(n / 10, result * 10 + n % 10);
     }
 }

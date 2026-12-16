@@ -7,7 +7,7 @@ public class SortRec {
     }
 
     static boolean sort(int[] arr, int index) {
-        if (index == arr.length - 1) {
+        if (index >= arr.length - 1) {
             return true;
         }
         return arr[index] < arr[index + 1] && sort(arr, index + 1);

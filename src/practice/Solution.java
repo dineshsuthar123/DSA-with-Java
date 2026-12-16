@@ -5,14 +5,13 @@ import java.util.Stack;
 
 public class Solution {
     public static  boolean balanced(String s){
-        Scanner sc = new Scanner(System.in);
         Stack<Character> st = new Stack<>();
         for(int i =0 ; i<s.length();i++){
-            char ch = sc.next().charAt(i);
+            char ch = s.charAt(i);
             if(ch =='('||ch =='{' || ch == '['){
                 st.push(ch);
             }else{
-                if(st.isEmpty()){
+                if ((ch != ')' && ch != '}' && ch != ']') || st.isEmpty()) {
                     return false;
                 }
                 char top = st.pop();

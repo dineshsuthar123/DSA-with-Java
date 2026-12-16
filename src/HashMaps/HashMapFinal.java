@@ -28,8 +28,9 @@ public class HashMapFinal<K, V> {
       }
     }
 
-    if((float)(size) / list.size() > lf) {
+    if (size + 1 > lf * list.size()) {
       reHash();
+      entities = list.get(Math.abs(key.hashCode() % list.size()));
     }
     
     entities.add(new Entity(key, value));
@@ -80,12 +81,15 @@ public class HashMapFinal<K, V> {
       }
     }
 
-    entities.remove(target);
-    size--;
+    if (target != null && entities.remove(target)) size--;
   }
 
   public boolean containsKey(K key) {
-    return get(key) != null;
+    int hash = Math.abs(key.hashCode() % list.size());
+    for (Entity entity : list.get(hash)) {
+      if (entity.key.equals(key)) return true;
+    }
+    return false;
   }
 
   @Override

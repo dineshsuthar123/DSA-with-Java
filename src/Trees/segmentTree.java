@@ -16,6 +16,7 @@ public class segmentTree {
     }
     Node root;
     public segmentTree(int[] arr) {
+        if (arr.length == 0) throw new IllegalArgumentException("Expected a nonempty array");
         this.root = buildTree(arr, 0, arr.length - 1);
     }
     private Node buildTree(int[] arr, int start, int end) {
@@ -44,6 +45,7 @@ public class segmentTree {
         return query(node.left, start, end) + query(node.right, start, end);
     }
     public void update(int index, int value) {
+        if (index < 0 || index > root.end) throw new IndexOutOfBoundsException(index);
         update(root, index, value);
     }
     private void update(Node node, int index, int value) {

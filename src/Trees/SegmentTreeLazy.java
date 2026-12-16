@@ -3,6 +3,7 @@ public class SegmentTreeLazy {
     private int n;
 
     public SegmentTreeLazy(int[] arr) {
+        if (arr.length == 0) throw new IllegalArgumentException("Expected a nonempty array");
         n = arr.length;
         tree = new int[4 * n];
         lazy = new int[4 * n];

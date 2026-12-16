@@ -35,6 +35,7 @@ public class sol1 {
         Node temp = head;
         while(temp != null){
             System.out.print(temp.val + "->");
+            temp = temp.next;
         }
         System.out.print("END");
     }

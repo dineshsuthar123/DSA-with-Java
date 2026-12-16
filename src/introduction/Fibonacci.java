@@ -16,6 +16,6 @@ public class Fibonacci {
             a = temp;
             count++;
         }
-        System.out.println(b);
+        System.out.println(n == 0 ? a : b);
     }
 }

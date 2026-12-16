@@ -2,9 +2,9 @@ package introduction;
 
 public class BinaryRec {
     public static void main(String[] args) {
-        int[] arr = { 1, 2, 5, 3, 6, 9, 7, 13, 74 };
+        int[] arr = { 1, 2, 3, 5, 6, 7, 9, 13, 74 };
         int target = 74;
-        System.out.println(search(arr, target, 0, arr.length));
+        System.out.println(search(arr, target, 0, arr.length - 1));
     }
 
     static int search(int[] arr, int target, int s, int e) {
@@ -22,7 +22,7 @@ public class BinaryRec {
     }
 
     static int RBS(int[] arr, int target, int s, int e) {
-        if (s >= e) {
+        if (s > e) {
             return -1;
         }
         int m = s + (e - s) / 2;

@@ -10,7 +10,7 @@ public class MergeSort {
     }
 
     static int[] mergeSort(int arr[]) {
-        if (arr.length == 1) {
+        if (arr.length <= 1) {
             return arr;
         }
         int mid = arr.length / 2;

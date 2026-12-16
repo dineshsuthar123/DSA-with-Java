@@ -13,9 +13,10 @@ public class CircularQueue {
     }
 
     public CircularQueue(int size) {
+        if (size <= 0) throw new IllegalArgumentException("Capacity must be positive");
         this.data = new int[size];
     }
-    private boolean isFull() {
+    protected boolean isFull() {
         return size == data.length;
     }
 
@@ -37,7 +38,7 @@ public class CircularQueue {
             throw new Exception("Queue is empty");
         }
         int removed = data[front];
-        front = front % data.length;
+        front = (front + 1) % data.length;
         size--;
         return removed;
     }
@@ -48,8 +49,8 @@ public class CircularQueue {
         return data[front];
     }
     public void display(){
-        for (int i = front; i < end; i++) {
-            System.out.println(data[i] + " ");
+        for (int i = 0; i < size; i++) {
+            System.out.println(data[(front + i) % data.length] + " ");
         }
         System.out.println("END");
     }

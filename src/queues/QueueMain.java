@@ -30,11 +30,11 @@ public class QueueMain{
             this.data = new int[size];
         }
         private boolean isFull() {
-            return end == data.length - 1;
+            return end == data.length;
         }
     
         private boolean isEmpty() {
-            return end == -1;
+            return end == 0;
         }
     
         public boolean insert(int item){

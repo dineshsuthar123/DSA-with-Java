@@ -23,8 +23,5 @@ public class DynaQueue extends CircularQueue{
         super(size);
     }
 
-    private boolean isFull() {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
     
 }
